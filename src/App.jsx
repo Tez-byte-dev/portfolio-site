@@ -140,6 +140,49 @@ const BUILT = [
 
 const PACKAGES = [
   {
+    name: 'Website',
+    price: '$1,200',
+    period: 'fixed',
+    lead: 'Built properly, on infrastructure you own.',
+    items: [
+      'Designed and built, not assembled from a template',
+      'Deployed to your own domain, with HTTPS',
+      'Fast on mobile — where most of your visitors are',
+      'Enquiry form wired to a real backend, not a mailbox',
+      'Hosting and domain handled for the first year',
+    ],
+    delivery: '5–7 days',
+  },
+  {
+    name: 'Website + SEO Setup',
+    price: '$1,650',
+    period: 'fixed',
+    lead: 'The site, plus everything that makes it findable.',
+    items: [
+      'Everything in the Website package',
+      'Structured data so search engines can read the page',
+      'Sitemap, robots.txt, canonical tags, meta descriptions',
+      'Google Search Console and Business Profile set up',
+      'A written note of what was done and what to do next',
+    ],
+    delivery: '7 days',
+    featured: true,
+  },
+  {
+    name: 'SEO Setup',
+    price: '$650',
+    period: 'fixed',
+    lead: 'For a site that exists but cannot be found.',
+    items: [
+      'Technical audit — what is stopping search engines',
+      'Structured data, sitemap, canonicals, meta tags',
+      'Search Console verified and sitemap submitted',
+      'Google Business Profile claimed and completed',
+      'Written report of every change made',
+    ],
+    delivery: '2–3 days',
+  },
+  {
     name: 'Silent Failure Audit',
     price: '$750',
     period: 'fixed',
@@ -166,7 +209,6 @@ const PACKAGES = [
       'Handover documentation',
     ],
     delivery: '5 days',
-    featured: true,
   },
   {
     name: 'Content Engine',
@@ -182,6 +224,26 @@ const PACKAGES = [
     delivery: '7 days',
   },
 ]
+
+/* What SEO Setup is, and is not. This sits on the page under the packages
+   because the gap between "SEO" as sold and "SEO" as delivered is where this
+   industry earns its reputation — and the whole position here is not doing
+   that. */
+const SEO_SCOPE = {
+  does: [
+    'Fixes what is technically stopping search engines reading the site',
+    'Structured data, so results can show prices, hours and FAQs',
+    'Search Console verified, sitemap submitted, indexing checked',
+    'Google Business Profile claimed and filled in properly',
+    'A written record of every change, so you can verify it',
+  ],
+  doesNot: [
+    'Guarantee a position — nobody can, and anyone promising one is guessing',
+    'Produce results in days. Local results take weeks, competitive terms take months',
+    'Include ongoing content writing or link building',
+    'Replace reviews, which matter more than anything technical for local search',
+  ],
+}
 
 /* Availability strip. Renders nothing until the real numbers load — we never
    show a hardcoded fallback, because a stale "2 slots left" is exactly the kind
@@ -486,6 +548,53 @@ export default function App() {
               </Reveal>
             ))}
           </div>
+
+          <Reveal delay={120}>
+            <div className="mt-6 rounded-xl border border-white/8 bg-cx-surface p-7 sm:p-8">
+              <h3 className="font-display text-[22px] font-extrabold tracking-[-0.03em] text-cx-text sm:text-[24px]">
+                What &ldquo;SEO Setup&rdquo; actually means
+              </h3>
+              <p className="mt-4 max-w-[680px] text-[16px] leading-relaxed text-cx-muted">
+                The distance between SEO as sold and SEO as delivered is where this
+                industry earned its reputation. So here is the scope, in full.
+              </p>
+
+              <div className="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2">
+                <div>
+                  <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-cx-accent">
+                    What it does
+                  </p>
+                  <ul className="mt-4 space-y-3 text-[15px] leading-relaxed text-cx-muted">
+                    {SEO_SCOPE.does.map((d) => (
+                      <li key={d} className="flex gap-3">
+                        <span className="mt-[2px] shrink-0 text-cx-accent">+</span>
+                        <span>{d}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-cx-muted">
+                    What it does not
+                  </p>
+                  <ul className="mt-4 space-y-3 text-[15px] leading-relaxed text-cx-muted">
+                    {SEO_SCOPE.doesNot.map((d) => (
+                      <li key={d} className="flex gap-3">
+                        <span className="mt-[2px] shrink-0 text-cx-muted">&minus;</span>
+                        <span>{d}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <p className="mt-8 border-t border-white/8 pt-5 text-[15px] leading-relaxed text-cx-muted">
+                Bought with a website it is <span className="text-cx-text">$450</span>{' '}
+                rather than $650 — the technical work overlaps, so you should not pay
+                for it twice.
+              </p>
+            </div>
+          </Reveal>
 
           {avail && typeof avail.freeAudits === 'number' && avail.freeAudits > 0 && (
             <Reveal delay={180}>
