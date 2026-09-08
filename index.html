@@ -17,7 +17,13 @@
       content="Workflows are the easy part. I build the infrastructure that keeps them running."
     />
     <meta property="og:image" content="/og.png" />
+    <meta property="og:url" content="https://hire.automationarchitecthq.com/" />
     <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Was missing entirely. Without it Google has to guess which URL is the
+         real one, and /index.html 301s to / on Cloudflare Pages — which is
+         where the "Page with redirect" notice comes from. -->
+    <link rel="canonical" href="https://hire.automationarchitecthq.com/" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -30,6 +36,43 @@
   </head>
   <body>
     <div id="root"></div>
+
+    <!-- ---------------------------------------------------------------------
+         WHY THIS BLOCK EXISTS
+
+         Search Console reported "Page indexed without content" on 19 Aug 2026.
+         The cause: this is a React app, so the HTML the crawler receives first
+         is an empty <div id="root"> and literally nothing else. Google indexed
+         the URL and found no words on it.
+
+         This is a summary of the page, in the page's own words, present in the
+         first byte of HTML. It says nothing the rendered page does not say —
+         if the page changes, change this too. It is not keyword stuffing and
+         it must never become a different sales pitch to the one visitors see.
+
+         The real fix is prerendering at build time. This is the honest stopgap.
+    ---------------------------------------------------------------------- -->
+    <noscript>
+      <h1>Anyone can build the workflow. Keeping it running is the job.</h1>
+      <p>
+        I am John, an n8n automation engineer. I build and self-host automation
+        systems that keep running — Docker, HTTPS, retries, idempotency, and
+        alerting that tells you a workflow has failed before your client does.
+      </p>
+      <h2>What I do</h2>
+      <ul>
+        <li>Self-hosted n8n on your own infrastructure, over HTTPS</li>
+        <li>Error handling, retries and idempotency so a failure is not silent</li>
+        <li>Alerting that reaches a human when something stops</li>
+        <li>Fixed scope, fixed price, 50% to start</li>
+      </ul>
+      <p>
+        Based in Naro Moru, Nyeri County, Kenya. Contact:
+        <a href="mailto:hello@automationarchitecthq.com">hello@automationarchitecthq.com</a>
+        or WhatsApp <a href="https://wa.me/254717252826">+254 717 252 826</a>.
+      </p>
+    </noscript>
+
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
