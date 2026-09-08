@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import proofImage from '/proof-error-workflow.png'
+import { fetchOrNull } from './leadFallback'
 
 /* ===========================================================================
    REPLACE BEFORE LAUNCH — these are the only values you need to change.
@@ -286,12 +287,14 @@ export default function App() {
 
   useEffect(() => {
     let cancelled = false
-    fetch(AVAILABILITY_URL)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        if (!cancelled && d) setAvail(d)
-      })
-      .catch(() => console.error('Availability unreachable:', AVAILABILITY_URL))
+    // Times out instead of hanging on an unreachable server. Resolves to null,
+    // and the strip then simply does not render — we never assert a number we
+    // could not confirm.
+    fetchOrNull(AVAILABILITY_URL).then((d) => {
+      if (cancelled) return
+      if (d) setAvail(d)
+      else console.error('Availability unreachable:', AVAILABILITY_URL)
+    })
     return () => {
       cancelled = true
     }
