@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import SideMenu from './SideMenu.jsx'
-import { fetchOrNull } from './leadFallback'
+import { fetchOrNull, waLink } from './leadFallback'
 
 /* ===========================================================================
    REPLACE BEFORE LAUNCH — these are the only values you need to change.
@@ -276,10 +276,12 @@ function StudioServices({ heading, intro, items }) {
       <h2 className="text-[clamp(28px,4.4vw,44px)]">{heading}</h2>
       <p className="mt-3 max-w-[60ch] text-[17px] text-cx-muted">{intro}</p>
       <ul className="mt-8 grid gap-x-12 border-t border-cx-border sm:grid-cols-2">
-        {items.map(([name, line]) => (
+        {items.map(([name, line, price]) => (
           <li key={name} className="border-b border-cx-border py-5">
             <span className="block text-[17px] font-semibold text-cx-text">{name}</span>
             <span className="mt-1 block text-[16px] leading-relaxed text-cx-muted">{line}</span>
+            <span className="mt-2 block font-semibold text-cx-text">{price}</span>
+            <a href={waLink(`Hi, I'd like a quote for: ${name}. My business/channel is: `)} target="_blank" rel="noreferrer" className="mt-1 block w-fit font-semibold text-cx-accent hover:underline">Ask for a quote</a>
           </li>
         ))}
       </ul>
@@ -289,12 +291,12 @@ function StudioServices({ heading, intro, items }) {
 }
 
 const INT_SERVICES = [
-  ["Done-for-you faceless channel", "Research, script, voice, edit and weekly posting, with the Shorts cut for you."],
-  ["Video production", "Explainers, news and animated videos with real images, subtitles and sound design."],
-  ["Shorts and repurposing", "One long video becomes Shorts, TikToks, LinkedIn posts and an X thread."],
-  ["AI spokesperson", "Your photo and your own voice become a presenter for ads, updates and courses."],
-  ["AI automations", "Lead capture, follow-ups and reporting that run on their own, with a person stepping in only when needed."],
-  ["Command-centre app", "A private dashboard for your numbers and tasks, on your phone."],
+  ["Done-for-you faceless channel", "Research, script, voice, edit and weekly posting, with the Shorts cut for you.", "From $750/month"],
+  ["Video production", "Explainers, news and animated videos with real images, subtitles and sound design.", "From $500 for a 60-second video"],
+  ["Shorts and repurposing", "One long video becomes Shorts, TikToks, LinkedIn posts and an X thread.", "From $300/month (20 clips)"],
+  ["AI spokesperson", "Your photo and your own voice become a presenter for ads, updates and courses.", "From $150 per video"],
+  ["AI automations", "Lead capture, follow-ups and reporting that run on their own, with a person stepping in only when needed.", "From $300 per workflow"],
+  ["Command-centre app", "A private dashboard for your numbers and tasks, on your phone.", "From $1,500"],
 ]
 
 export default function App() {
