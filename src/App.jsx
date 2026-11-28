@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
-import proofImage from '/proof-error-workflow.png'
+import SideMenu from './SideMenu.jsx'
 import { fetchOrNull } from './leadFallback'
 
 /* ===========================================================================
@@ -112,32 +112,6 @@ function Ghost({ href, children }) {
    Content
 -------------------------------------------------------------------------- */
 
-const BUILT = [
-  {
-    n: '01',
-    title: 'Self-hosted n8n, production',
-    body: 'Ubuntu VPS, Docker Compose, UFW firewall. Caddy in front for automatic HTTPS and certificate renewal. Not n8n Cloud — infrastructure I run and maintain.',
-    tags: ['Docker', 'Caddy', 'Ubuntu', 'UFW'],
-  },
-  {
-    n: '02',
-    title: 'Lead capture, end to end',
-    body: 'Webhook receives, responds in under a second, writes to storage, sends a templated email. CORS locked to origin. Every stage verified in production.',
-    tags: ['Webhooks', 'CORS', 'Gmail API', 'Data tables'],
-  },
-  {
-    n: '03',
-    title: 'Error handling that fires',
-    body: 'One error workflow underneath every other workflow. Retries on transient failures only. Idempotency so a re-run cannot double-charge. Alerts carry the failed payload.',
-    tags: ['Retries', 'Idempotency', 'Alerting'],
-  },
-  {
-    n: '04',
-    title: 'DNS, mail and delivery',
-    body: 'Cloudflare DNS and Email Routing, SPF and DKIM configured. Vercel deployment on a custom domain. Six of six emails delivered, zero dropped.',
-    tags: ['Cloudflare', 'SPF/DKIM', 'Vercel'],
-  },
-]
 
 const PACKAGES = [
   {
@@ -184,20 +158,6 @@ const PACKAGES = [
     delivery: '2–3 days',
   },
   {
-    name: 'Silent Failure Audit',
-    price: '$750',
-    period: 'fixed',
-    lead: 'Your automations are probably failing without telling you.',
-    items: [
-      'Full review of your n8n, Make or Zapier setup',
-      'Every point it can fail silently, identified',
-      'Error workflow installed and tested',
-      'Retries and idempotency configured',
-      'Written report you keep',
-    ],
-    delivery: '2–3 days',
-  },
-  {
     name: 'Lead Capture System',
     price: '$1,500',
     period: 'fixed',
@@ -205,7 +165,7 @@ const PACKAGES = [
     items: [
       'Landing page, built and deployed',
       'Form → webhook → storage → automated email',
-      'Error handling and alerting included',
+      'Alerts you when something needs a person',
       'Your domain, your infrastructure',
       'Handover documentation',
     ],
@@ -281,6 +241,62 @@ function AvailabilityBar({ data }) {
   )
 }
 
+
+/* Website packages sit behind one button (Nov 2026): the studio now leads with
+   its content and automation services; websites are still offered. */
+function PackagesDrawer({ label, note, children }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      <div id="packages" className="mx-auto max-w-[1100px] scroll-mt-6 px-6 py-12 sm:px-8">
+        <div className="flex flex-col items-start gap-4 rounded-2xl border border-cx-border bg-cx-surface p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div>
+            <h2 className="text-[22px] sm:text-[28px]">Need a website?</h2>
+            <p className="mt-1 text-[16px] text-cx-muted">{note}</p>
+          </div>
+          <button
+            type="button"
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+            className="rounded-lg border border-cx-accent px-6 py-3 text-[16px] font-semibold text-cx-accent transition hover:bg-cx-accent hover:text-cx-bg"
+          >
+            {open ? 'Hide packages' : label}
+          </button>
+        </div>
+      </div>
+      {open && children}
+    </>
+  )
+}
+
+const HUB_URL = 'https://automationarchitecthq.com'
+function StudioServices({ heading, intro, items }) {
+  return (
+    <section id="build" className="mx-auto max-w-[1100px] scroll-mt-6 px-6 py-20 sm:px-8" aria-label="Services">
+      <h2 className="text-[clamp(28px,4.4vw,44px)]">{heading}</h2>
+      <p className="mt-3 max-w-[60ch] text-[17px] text-cx-muted">{intro}</p>
+      <ul className="mt-8 grid gap-x-12 border-t border-cx-border sm:grid-cols-2">
+        {items.map(([name, line]) => (
+          <li key={name} className="border-b border-cx-border py-5">
+            <span className="block text-[17px] font-semibold text-cx-text">{name}</span>
+            <span className="mt-1 block text-[16px] leading-relaxed text-cx-muted">{line}</span>
+          </li>
+        ))}
+      </ul>
+      <a href={HUB_URL + '#services'} className="mt-6 inline-block font-semibold text-cx-accent hover:underline">All services at automationarchitecthq.com</a>
+    </section>
+  )
+}
+
+const INT_SERVICES = [
+  ["Done-for-you faceless channel", "Research, script, voice, edit and weekly posting, with the Shorts cut for you."],
+  ["Video production", "Explainers, news and animated videos with real images, subtitles and sound design."],
+  ["Shorts and repurposing", "One long video becomes Shorts, TikToks, LinkedIn posts and an X thread."],
+  ["AI spokesperson", "Your photo and your own voice become a presenter for ads, updates and courses."],
+  ["AI automations", "Lead capture, follow-ups and reporting that run on their own, with a person stepping in only when needed."],
+  ["Command-centre app", "A private dashboard for your numbers and tasks, on your phone."],
+]
+
 export default function App() {
   const [playing, setPlaying] = useState(false)
   const [avail, setAvail] = useState(null)
@@ -309,28 +325,27 @@ export default function App() {
       <div className="cx-grid pointer-events-none fixed inset-0 z-0" aria-hidden="true" />
       <div className="cx-vignette pointer-events-none fixed inset-0 z-0" aria-hidden="true" />
 
+      <SideMenu here={[["What we build","#build"],["Website packages","#packages"],["Contact","#contact"]]} />
       <main className="relative z-10 mx-auto w-full max-w-[1100px] px-6 sm:px-8">
         {/* ---------------- HERO ---------------- */}
         <section className="pt-20 pb-24 sm:pt-32 sm:pb-32">
           <Reveal>
             <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-cx-accent sm:text-[14px]">
-              Automation engineer · available now
+              Content and automation studio, available now
             </p>
           </Reveal>
 
           <Reveal delay={80}>
             <h1 className="mt-6 max-w-[940px] text-[clamp(34px,6.4vw,58px)] leading-[1.06]">
-              Anyone can build the workflow.{' '}
-              <span className="cx-gradient-text">Keeping it running</span> is the
-              job.
+              Your channel and your business, run by systems we build.
             </h1>
           </Reveal>
 
           <Reveal delay={160}>
             <p className="mt-7 max-w-[660px] text-[clamp(16px,2.2vw,20px)] leading-relaxed text-cx-muted">
-              I build automation systems on infrastructure I host and maintain —
-              Docker, HTTPS, retries, idempotency, and alerting that tells you
-              before your client does.
+              AI video production, faceless YouTube channels, Shorts and
+              automations for teams in the UK, Europe and the US. We run the same
+              system on our own channels first.
             </p>
           </Reveal>
 
@@ -349,143 +364,10 @@ export default function App() {
           </Reveal>
         </section>
 
-        {/* ---------------- PROOF ---------------- */}
-        <section className="pb-24 sm:pb-32">
-          <Reveal>
-            <AccentBar className="mb-8" />
-            <SectionHead index="01">Built this month, in production</SectionHead>
-            <p className="mt-6 max-w-[680px] text-[clamp(16px,2vw,18px)] leading-relaxed text-cx-muted">
-              Not a portfolio of screenshots. A running system you can visit —
-              the page you are on is served by it.
-            </p>
-          </Reveal>
-
-          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
-            {BUILT.map((b, i) => (
-              <Reveal key={b.n} delay={i * 70}>
-                <div className="group h-full rounded-xl border border-white/8 bg-cx-surface p-7 transition-colors duration-300 hover:border-white/20 sm:p-8">
-                  <div className="flex items-center gap-3">
-                    <span className="font-display text-[14px] font-extrabold tracking-[0.16em] text-cx-accent">
-                      {b.n}
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="h-px flex-1 bg-white/8 transition-colors duration-300 group-hover:bg-cx-accent/40"
-                    />
-                  </div>
-                  <h3 className="mt-5 text-[20px] font-semibold text-cx-text">
-                    {b.title}
-                  </h3>
-                  <p className="mt-3 text-[clamp(15px,2vw,17px)] leading-relaxed text-cx-muted">
-                    {b.body}
-                  </p>
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {b.tags.map((t) => (
-                      <span
-                        key={t}
-                        className="rounded-md border border-white/8 px-2.5 py-1 text-[12px] text-cx-muted"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-
-          <Reveal delay={140} className="mt-6">
-            <div className="overflow-hidden rounded-xl border border-cx-border bg-white/4">
-              <div className="border-b border-cx-border px-6 py-4 sm:px-8">
-                <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-cx-muted">
-                  Error handler — live instance
-                </p>
-              </div>
-              <img
-                src={proofImage}
-                alt="An n8n error handler workflow: Error Trigger connected to a Gmail send node."
-                width="1360"
-                height="408"
-                loading="lazy"
-                decoding="async"
-                className="w-full"
-              />
-            </div>
-          </Reveal>
-        </section>
-
-        {/* ---------------- THE DIFFERENTIATOR ---------------- */}
-        <section className="pb-24 sm:pb-32">
-          <Reveal>
-            <AccentBar className="mb-8" />
-            <SectionHead index="02">I keep a log of what broke</SectionHead>
-          </Reveal>
-
-          <Reveal delay={80}>
-            <div className="mt-8 max-w-[720px] space-y-6 text-[clamp(16px,2vw,18px)] leading-relaxed text-cx-muted">
-              <p>
-                Thirty-nine failures, documented with cause and fix, from nine
-                days of building one system. Expired credentials, silent
-                webhooks, a lock file that installed locally and failed on
-                deploy, an error handler that was itself switched off.
-              </p>
-              <p className="border-l-2 border-cx-accent pl-6 text-cx-text">
-                Every automation you ship is a promise that something keeps
-                happening without anyone watching. What you are hiring is not the
-                workflow. It is whether someone notices when it stops.
-              </p>
-            </div>
-          </Reveal>
-        </section>
-
-        {/* ---------------- VIDEO ---------------- */}
-        <section className="pb-24 sm:pb-32">
-          <Reveal>
-            <AccentBar className="mb-8" />
-            <SectionHead index="03">See how I think</SectionHead>
-            <p className="mt-6 max-w-[680px] text-[clamp(16px,2vw,18px)] leading-relaxed text-cx-muted">
-              Eleven minutes. I break four workflows on purpose and build the
-              system that catches them.
-            </p>
-          </Reveal>
-
-          <Reveal delay={80} className="mt-10">
-            {playing ? (
-              <div className="aspect-video w-full overflow-hidden rounded-xl border border-cx-border">
-                <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${VIDEO_ID}?autoplay=1&rel=0`}
-                  title="Your n8n Workflows Are Failing Silently Right Now"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                  className="h-full w-full"
-                />
-              </div>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setPlaying(true)}
-                aria-label="Play the video"
-                className="group relative block aspect-video w-full overflow-hidden rounded-xl border border-cx-border bg-cx-surface"
-              >
-                <img
-                  src={`https://i.ytimg.com/vi/${VIDEO_ID}/maxresdefault.jpg`}
-                  alt=""
-                  width="1280"
-                  height="720"
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                />
-                <span className="absolute inset-0 bg-cx-bg/35 transition-colors duration-300 group-hover:bg-cx-bg/20" />
-                <span className="cx-gradient absolute left-1/2 top-1/2 flex h-[72px] w-[72px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full transition-transform duration-300 group-hover:scale-110">
-                  <svg viewBox="0 0 24 24" className="ml-1 h-8 w-8 fill-cx-text" aria-hidden="true">
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                </span>
-              </button>
-            )}
-          </Reveal>
-        </section>
-
+        </main>
+      <StudioServices heading="What we build" intro="Fixed scope and price agreed up front. Every project starts with a free audit." items={INT_SERVICES} />
+      <PackagesDrawer label="See website packages" note="Fast, fixed-price websites with lead capture and automation built in.">
+        <div className="relative z-10 mx-auto w-full max-w-[1100px] px-6 sm:px-8">
         {/* ---------------- PACKAGES ---------------- */}
         <section className="pb-24 sm:pb-32">
           <Reveal>
@@ -631,18 +513,21 @@ export default function App() {
           </Reveal>
         </section>
 
+        </div>
+      </PackagesDrawer>
+      <main className="relative z-10 mx-auto w-full max-w-[1100px] px-6 sm:px-8">
         {/* ---------------- CONTACT ---------------- */}
-        <section className="flex flex-col items-center pb-32 text-center sm:pb-40">
+        <section id="contact" className="flex flex-col items-center pb-32 text-center sm:pb-40">
           <Reveal>
             <div className="flex flex-col items-center">
               <AccentBar className="mb-8" />
               <h2 className="text-[clamp(26px,4.4vw,40px)]">
-                Tell me what keeps breaking
+                Tell us what you are working on
               </h2>
               <p className="mt-5 max-w-[540px] text-[clamp(16px,2vw,18px)] text-cx-muted">
-                Describe the problem in a couple of lines. I'll tell you whether
-                it's worth automating and roughly what it costs — before you
-                commit to anything.
+                Describe it in a couple of lines. We'll tell you what we would
+                build first and roughly what it costs, before you commit to
+                anything.
               </p>
             </div>
           </Reveal>
